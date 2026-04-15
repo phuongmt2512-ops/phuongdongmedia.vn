@@ -1,0 +1,150 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+
+const logo = "/mnt/data/Artboard 4-100.jpg";
+
+export default function MediaCompanyWebsite() {
+  return (
+    <div className="min-h-screen bg-white text-gray-900 relative">
+      
+      {/* Floating Contact Buttons */}
+      <div className="fixed bottom-6 right-6 flex flex-col gap-3 z-50">
+        <a href="tel:0833266666">
+          <Button className="rounded-full shadow-lg">📞 Gọi ngay</Button>
+        </a>
+        <a href="mailto:phuongmt2512@gmail.com">
+          <Button variant="outline" className="rounded-full shadow-lg">📩 Email</Button>
+        </a>
+        <a href="#">
+          <Button className="rounded-full shadow-lg">💬 Zalo</Button>
+        </a>
+      </div>
+
+      {/* Header */}
+      <header className="flex justify-between items-center p-6 shadow-md">
+        <div className="flex items-center gap-3">
+          <img src={logo} alt="logo" className="w-10 h-10 object-contain" />
+          <div>
+            <h1 className="text-xl font-bold">Phương Đông Media</h1>
+            <p className="text-sm text-gray-500">
+              Công ty TNHH Truyền Thông Và Quảng cáo Phương Đông
+            </p>
+          </div>
+        </div>
+        <nav className="space-x-6">
+          <a href="#services">Dịch vụ</a>
+          <a href="#portfolio">Dự án</a>
+          <a href="#about">Giới thiệu</a>
+          <a href="#contact">Liên hệ</a>
+        </nav>
+      </header>
+
+      {/* Hero */}
+      <section className="text-center py-24 px-6">
+        <img src={logo} alt="logo" className="mx-auto w-24 mb-6" />
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-5xl font-bold mb-6"
+        >
+          Tăng trưởng doanh thu bằng chiến lược quảng cáo hiệu quả
+        </motion.h2>
+        <p className="text-lg mb-8 max-w-2xl mx-auto">
+          Chúng tôi giúp bạn scale ads, tối ưu chi phí và xây dựng thương hiệu bền vững.
+        </p>
+        <div className="flex justify-center gap-4">
+          <a href="tel:0833266666">
+            <Button>Nhận tư vấn miễn phí</Button>
+          </a>
+          <a href="#services">
+            <Button variant="outline">Xem dịch vụ</Button>
+          </a>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="py-16 px-6">
+        <div className="grid md:grid-cols-3 gap-6 text-center">
+          {[
+            { number: "200+", label: "Khách hàng" },
+            { number: "3M+ USD", label: "Ngân sách quảng cáo" },
+            { number: "500+", label: "Chiến dịch thành công" }
+          ].map((item, i) => (
+            <div key={i}>
+              <h3 className="text-4xl font-bold text-blue-600">
+                {item.number}
+              </h3>
+              <p className="text-gray-600">{item.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Benefits */}
+      <section className="py-16 px-6 bg-gray-100">
+        <h3 className="text-3xl font-semibold text-center mb-10">
+          Tại sao chọn chúng tôi?
+        </h3>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            "Giảm 30% chi phí quảng cáo",
+            "Tăng trưởng doanh thu 2-3x",
+            "Scale ads không giới hạn"
+          ].map((item, i) => (
+            <Card key={i} className="rounded-2xl shadow-lg">
+              <CardContent className="p-6 text-center">
+                <h4 className="font-bold">{item}</h4>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Platforms */}
+      <section className="py-16 px-6 text-center">
+        <h3 className="text-3xl font-semibold mb-6">Nền tảng quảng cáo</h3>
+        <div className="flex justify-center gap-10 text-lg font-semibold text-gray-700">
+          <span>Facebook Ads</span>
+          <span>Google Ads</span>
+          <span>TikTok Ads</span>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="py-16 px-6 bg-gray-100">
+        <h3 className="text-3xl font-semibold text-center mb-10">
+          Dịch vụ chính
+        </h3>
+        <div className="grid md:grid-cols-4 gap-6">
+          {[
+            "Chạy quảng cáo Facebook",
+            "Cho thuê BM & tài khoản ads",
+            "Thiết kế Branding",
+            "Xây dựng Website"
+          ].map((service, i) => (
+            <Card key={i} className="rounded-2xl shadow-lg">
+              <CardContent className="p-6">
+                <h4 className="text-lg font-bold mb-2">{service}</h4>
+                <p className="text-sm text-gray-600">
+                  Giải pháp tối ưu giúp bạn tăng trưởng nhanh.
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center p-6 border-t text-sm text-gray-600">
+        <p>© 2026 Công ty TNHH Truyền Thông Và Quảng cáo Phương Đông</p>
+        <p>
+          Hotline: <a href="tel:0833266666">0833266666</a> | Email:{" "}
+          <a href="mailto:phuongmt2512@gmail.com">
+            phuongmt2512@gmail.com
+          </a>
+        </p>
+      </footer>
+    </div>
+  );
+}
